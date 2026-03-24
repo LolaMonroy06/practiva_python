@@ -1,15 +1,17 @@
 import random
-words = [
-  "python",
-  "programa",
-  "variable",
-  "funcion",
-  "bucle",
-  "cadena",
-  "entero",
-  "lista",
-]
-word = random.choice(words)
+
+words = {"programacion": ["python", "programa", "funcion"], 
+         "datos": ["variable", "cadena", "entero"], 
+         "estructuras": ["bucle", "lista"]}
+
+
+print("Elija una de estas categorias: ")
+for categorias in words:
+  print(categorias)
+cat = input()
+lista = words[cat]
+word = random.choice(lista)
+
 guessed = []
 attempts = 6
 score = 6
