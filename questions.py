@@ -1,5 +1,4 @@
 import random
-
 words = [
   "python",
   "programa",
@@ -10,10 +9,10 @@ words = [
   "entero",
   "lista",
 ]
-
 word = random.choice(words)
 guessed = []
 attempts = 6
+score = 6
 
 print("¡Bienvenido al Ahorcado!")
 print()
@@ -30,6 +29,8 @@ while attempts > 0:
   print(progress)
   if "_" not in progress:
     print("¡Ganaste!")
+    score += 6
+    print (f"Tu puntaje fue de: {score}")
     break
   print(f"Intentos restantes: {attempts}")
   print(f"Letras usadas: {', '.join(guessed)}")
@@ -43,9 +44,11 @@ while attempts > 0:
     else:
       guessed.append(letter)
       attempts -= 1
+      score -= 1
       print("Esa letra no está en la palabra.")
   else:
     print("Entrada no valida")
   print()
 else:
   print(f"¡Perdiste! La palabra era: {word}")
+  print (f"Tu puntaje fue de: {score}")
